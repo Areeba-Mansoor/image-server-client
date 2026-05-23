@@ -13,29 +13,23 @@ function App() {
   });
 
   const handleChange = (e) => {
-
     setForm({
       ...form,
       [e.target.name]: e.target.value,
     });
-
   };
 
   const handleImage = (e) => {
-
     setForm({
       ...form,
       image: e.target.files[0],
     });
-
   };
 
   const handleSubmit = async (e) => {
-
     e.preventDefault();
 
     const formData = new FormData();
-
     formData.append("name", form.name);
     formData.append("description", form.description);
     formData.append("price", form.price);
@@ -45,12 +39,7 @@ function App() {
 
       const res = await axios.post(
         "https://image-uploder-server.vercel.app/api/product",
-        formData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        }
+        formData
       );
 
       // ✅ SUCCESS ALERT
@@ -58,36 +47,12 @@ function App() {
         title: "Product Uploaded!",
         text: res.data.message,
         icon: "success",
-
-        showConfirmButton: true,
         confirmButtonText: "Awesome!",
-
-        timer: 3000,
+        timer: 2500,
         timerProgressBar: true,
-
-        toast: false,
-        position: "center",
-
         background: "#1e1e2f",
         color: "#fff",
-
         confirmButtonColor: "#3085d6",
-
-        showClass: {
-          popup: `
-            animate__animated
-            animate__fadeInDown
-            animate__faster
-          `,
-        },
-
-        hideClass: {
-          popup: `
-            animate__animated
-            animate__fadeOutUp
-            animate__faster
-          `,
-        },
       });
 
       setForm({
@@ -102,47 +67,22 @@ function App() {
       // ❌ ERROR ALERT
       Swal.fire({
         title: "Upload Failed!",
-        text: "Something went wrong",
+        text: error?.response?.data?.message || "Server Error",
         icon: "error",
-
-        showConfirmButton: true,
         confirmButtonText: "Try Again",
-
         timer: 3000,
         timerProgressBar: true,
-
-        position: "center",
-
         background: "#2b0b0b",
         color: "#fff",
-
         confirmButtonColor: "#d33",
-
-        showClass: {
-          popup: `
-            animate__animated
-            animate__fadeInDown
-            animate__faster
-          `,
-        },
-
-        hideClass: {
-          popup: `
-            animate__animated
-            animate__fadeOutUp
-            animate__faster
-          `,
-        },
       });
 
       console.log(error);
 
     }
-
   };
 
   return (
-
     <div className="form-container">
 
       <h2>Upload Product</h2>
@@ -190,9 +130,7 @@ function App() {
       </form>
 
     </div>
-
   );
-
 }
 
 export default App;
